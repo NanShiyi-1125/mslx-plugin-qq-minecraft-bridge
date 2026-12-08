@@ -1,0 +1,324 @@
+using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
+using MSLX.Plugin.QqBridge.Models;
+using MSLX.SDK.IServices;
+using Newtonsoft.Json.Linq;
+
+namespace MSLX.Plugin.QqBridge.Services;
+
+/// <summary>
+/// 群服互通核心：负责 OneBot 与鹊桥两端的连接、消息转发与会话命令执行
+/// </summary>
+public class BridgeService
+{
+    private static readonly Regex CqCodeRegex = new(@"\[CQ:[^\]]+\]", RegexOptions.Compiled);
+
+    private readonly IServiceProvider _serviceProvider;
+    private readonly BridgeConfigService _configService;
+    private readonly ConcurrentDictionary<uint, QueQiaoClient> _servers = new();
+    private readonly SemaphoreSlim _reloadLock = new(1, 1);
+    private OneBotClient? _oneBot;
+
+    public BridgeService(IServiceProvider serviceProvider, BridgeConfigService configService)
+    {
+        _serviceProvider = serviceProvider;
+        _configService = configService;
+    }
+
+    private IInstanceConsoleService? ConsoleService => _serviceProvider.GetService<IInstanceConsoleService>();
+
+    public async Task ReloadAsync()
+    {
+        await _reloadLock.WaitAsync();
+        try
+        {
+            await StopInternalAsync();
+
+            var oneBotConfig = _configService.GetOneBot();
+            if (!string.IsNullOrWhiteSpace(oneBotConfig.Url))
+            {
+                _oneBot = new OneBotClient(oneBotConfig.Url, oneBotConfig.Token, HandleOneBotEventAsync);
+                _oneBot.Start();
+            }
+
+            foreach (var instance in _configService.GetEnabledInstances())
+            {
+                if (string.IsNullOrWhiteSpace(instance.QueQiaoUrl)) continue;
+
+                var client = new QueQiaoClient(instance.ServerId, instance.QueQiaoUrl, instance.SelfName, HandleServerEventAsync);
+                _servers[instance.ServerId] = client;
+                client.Start();
+            }
+
+            SDK.MSLX.Logger.Info($"[QqBridge] 互通已启动：OneBot {( _oneBot != null ? "已配置" : "未配置" )}，服务端连接 {_servers.Count} 个");
+        }
+        finally
+        {
+            _reloadLock.Release();
+        }
+    }
+
+    public async Task StopAsync()
+    {
+        await _reloadLock.WaitAsync();
+        try
+        {
+            await StopInternalAsync();
+        }
+        finally
+        {
+            _reloadLock.Release();
+        }
+    }
+
+    private async Task StopInternalAsync()
+    {
+        if (_oneBot != null)
+        {
+            await _oneBot.DisposeAsync();
+            _oneBot = null;
+        }
+
+        foreach (var client in _servers.Values)
+        {
+            await client.DisposeAsync();
+        }
+
+        _servers.Clear();
+    }
+
+    public BridgeStatusDto GetStatus()
+    {
+        var oneBotConfig = _configService.GetOneBot();
+        var status = new BridgeStatusDto
+        {
+            OneBotConnected = _oneBot?.Connected ?? false,
+            OneBotUrl = oneBotConfig.Url
+        };
+
+        foreach (var (serverId, client) in _servers)
+        {
+            status.ServerConnected[serverId] = client.Connected;
+        }
+
+        return status;
+    }
+
+    /// <summary>
+    /// 主动向绑定群发送一条文本（供后台测试使用）
+    /// </summary>
+    public async Task<bool> SendTestToGroupAsync(uint serverId, string text)
+    {
+        var config = _configService.GetInstanceConfig(serverId);
+        if (_oneBot == null || !_oneBot.Connected || string.IsNullOrWhiteSpace(config.GroupId)) return false;
+
+        await _oneBot.SendGroupMessageAsync(config.GroupId, text);
+        return true;
+    }
+
+    #region OneBot -> Minecraft
+
+    private async Task HandleOneBotEventAsync(JObject evt)
+    {
+        try
+        {
+            if ((string?)evt["post_type"] != "message") return;
+            if ((string?)evt["message_type"] != "group") return;
+
+            var groupId = evt["group_id"]?.ToString() ?? "";
+            if (string.IsNullOrWhiteSpace(groupId)) return;
+
+            var targets = _configService.GetEnabledInstances()
+                .Where(x => string.Equals(x.GroupId, groupId, StringComparison.Ordinal))
+                .ToList();
+
+            if (targets.Count == 0) return;
+
+            var userId = evt["user_id"]?.ToString() ?? "";
+            var nickname = (string?)evt["sender"]?["card"] ?? (string?)evt["sender"]?["nickname"] ?? userId;
+            var raw = evt["raw_message"]?.ToString() ?? ExtractMessageText(evt["message"]);
+            var content = CqCodeRegex.Replace(raw, "").Trim();
+
+            if (string.IsNullOrWhiteSpace(content)) return;
+
+            foreach (var config in targets)
+            {
+                await HandleGroupMessageAsync(config, userId, nickname, content);
+            }
+        }
+        catch (Exception ex)
+        {
+            SDK.MSLX.Logger.Error($"[QqBridge] 处理 OneBot 事件异常：{ex.Message}");
+        }
+    }
+
+    private async Task HandleGroupMessageAsync(BridgeInstanceConfig config, string userId, string nickname, string content)
+    {
+        var prefix = config.CommandPrefix;
+        if (!string.IsNullOrWhiteSpace(prefix) && content.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            var command = content[prefix.Length..].Trim();
+            if (string.IsNullOrWhiteSpace(command)) return;
+
+            if (!config.AdminQq.Contains(userId))
+            {
+                await ReplyAsync(config.GroupId, $"你没有执行服务器命令的权限（QQ {userId}）");
+                return;
+            }
+
+            if (!IsCommandAllowed(config, command))
+            {
+                await ReplyAsync(config.GroupId, $"该命令被服务器策略拒绝：{command}");
+                return;
+            }
+
+            var console = ConsoleService;
+            if (console == null)
+            {
+                await ReplyAsync(config.GroupId, "面板控制台服务不可用，命令未执行");
+                return;
+            }
+
+            var ok = console.SendCommand(config.ServerId, command);
+            await ReplyAsync(config.GroupId, ok ? $"已发送命令：{command}" : $"命令发送失败：{command}");
+            return;
+        }
+
+        if (!config.SyncGroupChatToGame) return;
+        if (!_servers.TryGetValue(config.ServerId, out var server) || !server.Connected) return;
+
+        var text = Format(config.GroupToGameFormat, new Dictionary<string, string>
+        {
+            ["nick"] = nickname,
+            ["qq"] = userId,
+            ["message"] = content
+        });
+
+        await server.SendChatAsync(text);
+    }
+
+    private static bool IsCommandAllowed(BridgeInstanceConfig config, string command)
+    {
+        var head = command.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+
+        if (config.CommandWhitelist.Count > 0 &&
+            !config.CommandWhitelist.Any(x => MatchesPrefix(head, x)))
+        {
+            return false;
+        }
+
+        if (config.CommandBlacklist.Any(x => MatchesPrefix(head, x)))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private static bool MatchesPrefix(string command, string rule)
+    {
+        if (string.IsNullOrWhiteSpace(rule)) return false;
+        var clean = rule.Trim().TrimStart('/');
+        return command.Equals(clean, StringComparison.OrdinalIgnoreCase) ||
+               command.StartsWith(clean + " ", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private async Task ReplyAsync(string groupId, string text)
+    {
+        if (_oneBot == null || !_oneBot.Connected || string.IsNullOrWhiteSpace(groupId)) return;
+        await _oneBot.SendGroupMessageAsync(groupId, text);
+    }
+
+    #endregion
+
+    #region Minecraft -> OneBot
+
+    private async Task HandleServerEventAsync(uint serverId, JObject evt)
+    {
+        try
+        {
+            var config = _configService.GetInstanceConfig(serverId);
+            if (!config.Enabled || string.IsNullOrWhiteSpace(config.GroupId)) return;
+
+            var postType = (string?)evt["post_type"];
+            var subType = (string?)evt["sub_type"];
+            var player = (string?)evt["player"]?["nickname"] ?? "";
+
+            string? text = null;
+
+            if (postType == "message" && subType == "player_chat")
+            {
+                if (!config.SyncGameChatToGroup) return;
+                var content = evt["raw_message"]?.ToString() ?? ExtractMessageText(evt["message"]);
+                if (string.IsNullOrWhiteSpace(content)) return;
+
+                text = Format(config.GameToGroupFormat, new Dictionary<string, string>
+                {
+                    ["player"] = player,
+                    ["message"] = content,
+                    ["server"] = config.SelfName
+                });
+            }
+            else if (postType == "notice")
+            {
+                text = subType switch
+                {
+                    "player_join" when config.SyncPlayerJoinQuit => $"[{config.SelfName}] {player} 加入了服务器",
+                    "player_quit" when config.SyncPlayerJoinQuit => $"[{config.SelfName}] {player} 离开了服务器",
+                    "player_death" when config.SyncPlayerDeath => $"[{config.SelfName}] {BuildDeathText(evt, player)}",
+                    "player_achievement" when config.SyncPlayerAdvancement => $"[{config.SelfName}] {player} 达成了成就",
+                    _ => null
+                };
+            }
+
+            if (string.IsNullOrWhiteSpace(text)) return;
+            await ReplyAsync(config.GroupId, text);
+        }
+        catch (Exception ex)
+        {
+            SDK.MSLX.Logger.Error($"[QqBridge] 处理实例 {serverId} 事件异常：{ex.Message}");
+        }
+    }
+
+    private static string BuildDeathText(JObject evt, string player)
+    {
+        var death = evt["death"];
+        var text = (string?)death?["text"];
+        if (!string.IsNullOrWhiteSpace(text)) return text;
+
+        var translate = (string?)death?["translate"];
+        return string.IsNullOrWhiteSpace(translate) ? $"{player} 死亡了" : $"{player} 死亡了（{translate}）";
+    }
+
+    private static string ExtractMessageText(JToken? message)
+    {
+        if (message is not JArray array) return "";
+
+        var parts = new List<string>();
+        foreach (var segment in array)
+        {
+            var type = (string?)segment["type"];
+            if (type == "text")
+            {
+                parts.Add((string?)segment["data"]?["text"] ?? "");
+            }
+        }
+
+        return string.Concat(parts);
+    }
+
+    private static string Format(string template, IDictionary<string, string> values)
+    {
+        var result = string.IsNullOrWhiteSpace(template) ? "{message}" : template;
+
+        foreach (var (key, value) in values)
+        {
+            result = result.Replace("{" + key + "}", value);
+        }
+
+        return result;
+    }
+
+    #endregion
+}
