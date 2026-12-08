@@ -172,8 +172,7 @@ public class BridgeService
                 (string?)evt["sender"]?["card"],
                 (string?)evt["sender"]?["nickname"],
                 userId);
-            var raw = evt["raw_message"]?.ToString() ?? ExtractMessageText(evt["message"]);
-            var content = CqCodeRegex.Replace(raw, "").Trim();
+            var content = BuildReadableMessage(evt["message"], evt["raw_message"]?.ToString());
 
             if (string.IsNullOrWhiteSpace(content)) return;
 
@@ -413,6 +412,65 @@ public class BridgeService
 
         var translate = (string?)death?["translate"];
         return string.IsNullOrWhiteSpace(translate) ? $"{player} 死亡了" : $"{player} 死亡了（{translate}）";
+    }
+
+    /// <summary>
+    /// 把 OneBot 消息段转成可读文本：图片、表情等非文本段用占位符表示，避免整条消息被丢掉
+    /// </summary>
+    private static string BuildReadableMessage(JToken? message, string? rawMessage)
+    {
+        if (message is JArray segments && segments.Count > 0)
+        {
+            var builder = new System.Text.StringBuilder();
+
+            foreach (var segment in segments)
+            {
+                var type = (string?)segment["type"] ?? "";
+                var data = segment["data"] as JObject;
+
+                switch (type)
+                {
+                    case "text":
+                        builder.Append((string?)data?["text"] ?? "");
+                        break;
+                    case "face":
+                    case "mface":
+                    case "bface":
+                    case "sface":
+                        builder.Append("[表情]");
+                        break;
+                    case "image":
+                        builder.Append("[图片]");
+                        break;
+                    case "record":
+                        builder.Append("[语音]");
+                        break;
+                    case "video":
+                        builder.Append("[视频]");
+                        break;
+                    case "file":
+                        builder.Append("[文件]");
+                        break;
+                    case "forward":
+                        builder.Append("[聊天记录]");
+                        break;
+                    case "json":
+                    case "xml":
+                        builder.Append("[卡片消息]");
+                        break;
+                    case "at":
+                        builder.Append('@').Append((string?)data?["qq"] ?? "某人").Append(' ');
+                        break;
+                    case "reply":
+                        break;
+                }
+            }
+
+            var text = builder.ToString().Trim();
+            if (!string.IsNullOrWhiteSpace(text)) return text;
+        }
+
+        return CqCodeRegex.Replace(rawMessage ?? "", "").Trim();
     }
 
     private static string ExtractMessageText(JToken? message)
