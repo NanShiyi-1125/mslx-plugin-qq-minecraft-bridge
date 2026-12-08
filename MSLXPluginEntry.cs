@@ -17,10 +17,10 @@ public class MSLXPluginEntry : IPlugin
     public string Id => "mslx-plugin-qq-minecraft-bridge";
     public string Name => "QQ 群服互通";
     public string Description => "通过 OneBot 与鹊桥（QueQiao）协议连接 QQ 群与 Minecraft 服务端：双向消息同步，群内可按权限执行服务器命令";
-    public string Version => "0.3.2";
+    public string Version => "0.3.3";
     public string Icon => "icon.png";
     public bool HasPublicPages => false;
-    public string MinSDKVersion => "1.7.6";
+    public string MinSDKVersion => "1.8.1";
     public string Developer => "NanShiyi";
     public string AuthorUrl => "https://github.com/NanShiyi-1125";
     public string PluginUrl => "https://github.com/NanShiyi-1125";

@@ -268,10 +268,11 @@ public class BridgeService
     {
         try
         {
-            var mc = _serviceProvider.GetService<IMCServerService>();
-            if (mc == null) return "面板服务器服务不可用，无法读取在线列表";
+            // 1.8.1 起 GetOnlinePlayers 位于 IInstanceLifecycleService
+            var lifecycle = _serviceProvider.GetService<IInstanceLifecycleService>();
+            if (lifecycle == null) return "面板实例服务不可用，无法读取在线列表";
 
-            var players = mc.GetOnlinePlayers(config.ServerId) ?? new List<string>();
+            var players = lifecycle.GetOnlinePlayers(config.ServerId) ?? new List<string>();
             if (players.Count == 0)
             {
                 return $"【{config.SelfName}】当前没有玩家在线";
