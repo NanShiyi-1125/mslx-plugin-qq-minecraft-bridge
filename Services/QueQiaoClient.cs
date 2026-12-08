@@ -123,18 +123,13 @@ public sealed class QueQiaoClient : IAsyncDisposable
         var socket = _socket;
         if (socket == null || socket.State != WebSocketState.Open) return;
 
-        // 鹊桥协议：{"api": "...", "data": {...}, "echo": "..."}
+        // 鹊桥协议：{"api":"broadcast","data":{"message":<文本组件>},"echo":"..."}
         var payload = new JObject
         {
-            ["api"] = "send_msg",
+            ["api"] = "broadcast",
             ["data"] = new JObject
             {
-                // 与 nonebot-adapter-minecraft 保持一致：message 是单个消息段对象
-                ["message"] = new JObject
-                {
-                    ["type"] = "text",
-                    ["data"] = new JObject { ["text"] = text }
-                }
+                ["message"] = new JObject { ["text"] = text }
             },
             ["echo"] = Guid.NewGuid().ToString("N")
         };

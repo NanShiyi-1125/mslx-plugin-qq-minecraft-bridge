@@ -238,6 +238,13 @@ public class BridgeService
     {
         try
         {
+            // 鹊桥的 API 调用响应，便于排查广播是否被拒绝
+            if ((string?)evt["post_type"] == "response")
+            {
+                SDK.MSLX.Logger.Info(
+                    $"[QqBridge] 实例 {serverId} 鹊桥响应：code={evt["code"]} status={evt["status"]} message={evt["message"]}");
+                return;
+            }
             var config = _configService.GetInstanceConfig(serverId);
             if (!config.Enabled || string.IsNullOrWhiteSpace(config.GroupId)) return;
 
