@@ -19,6 +19,34 @@ public class BridgeService
     private readonly ConcurrentDictionary<uint, QueQiaoClient> _servers = new();
     private readonly SemaphoreSlim _reloadLock = new(1, 1);
     private OneBotClient? _oneBot;
+    private readonly ConcurrentDictionary<uint, CommandCapture> _captures = new();
+    private static readonly Regex LogPrefixRegex = new(@"^\[\d{2}:\d{2}:\d{2}\] \[[^\]]+\]: ?", RegexOptions.Compiled);
+
+    /// <summary>
+    /// 命令执行的输出捕获
+    /// </summary>
+    private sealed class CommandCapture
+    {
+        public string GroupId { get; set; } = "";
+        public bool Active { get; set; } = true;
+        public List<string> Lines { get; } = new();
+
+        public void Add(string line)
+        {
+            lock (Lines)
+            {
+                if (Lines.Count < 30) Lines.Add(line);
+            }
+        }
+
+        public List<string> Snapshot()
+        {
+            lock (Lines)
+            {
+                return Lines.ToList();
+            }
+        }
+    }
 
     public BridgeService(IServiceProvider serviceProvider, BridgeConfigService configService)
     {
@@ -180,8 +208,31 @@ public class BridgeService
                 return;
             }
 
+            var capture = new CommandCapture { GroupId = config.GroupId };
+            _captures[config.ServerId] = capture;
+
             var ok = console.SendCommand(config.ServerId, command);
-            await ReplyAsync(config.GroupId, ok ? $"已发送命令：{command}" : $"命令发送失败：{command}");
+            if (!ok)
+            {
+                _captures.TryRemove(config.ServerId, out _);
+                await ReplyAsync(config.GroupId, $"命令发送失败：{command}");
+                return;
+            }
+
+            // 收集控制台在接下来一小段时间内的输出，回传到群里
+            await Task.Delay(1200);
+            capture.Active = false;
+            _captures.TryRemove(config.ServerId, out _);
+
+            var output = capture.Snapshot();
+            if (output.Count == 0)
+            {
+                await ReplyAsync(config.GroupId, $"已执行：{command}");
+            }
+            else
+            {
+                await ReplyAsync(config.GroupId, string.Join("\n", output));
+            }
             return;
         }
 
@@ -231,6 +282,21 @@ public class BridgeService
     }
 
     #endregion
+
+    /// <summary>
+    /// 接收面板转发来的服务端日志，用于捕获命令输出
+    /// </summary>
+    public void HandleServerLog(uint serverId, string line)
+    {
+        if (string.IsNullOrWhiteSpace(line)) return;
+        if (!_captures.TryGetValue(serverId, out var capture) || !capture.Active) return;
+
+        var text = LogPrefixRegex.Replace(line, "").Trim();
+        if (string.IsNullOrWhiteSpace(text)) return;
+        if (text.Contains("[QqBridge]", StringComparison.OrdinalIgnoreCase)) return;
+
+        capture.Add(text);
+    }
 
     #region Minecraft -> OneBot
 

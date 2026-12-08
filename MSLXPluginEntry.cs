@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.Extensions.DependencyInjection;
 using MSLX.Plugin.QqBridge.Services;
 using MSLX.SDK;
+using MSLX.SDK.Events;
 using MSLX.SDK.Interfaces;
 using MSLX.SDK.Models.Plugins;
 
@@ -16,7 +17,7 @@ public class MSLXPluginEntry : IPlugin
     public string Id => "mslx-plugin-qq-minecraft-bridge";
     public string Name => "QQ 群服互通";
     public string Description => "通过 OneBot 与鹊桥（QueQiao）协议连接 QQ 群与 Minecraft 服务端：双向消息同步，群内可按权限执行服务器命令";
-    public string Version => "0.1.5";
+    public string Version => "0.2.0";
     public string Icon => "icon.png";
     public bool HasPublicPages => false;
     public string MinSDKVersion => "1.7.6";
@@ -49,6 +50,8 @@ public class MSLXPluginEntry : IPlugin
     {
         SDK.MSLX.Logger.Info("[QqBridge] QQ 群服互通插件已加载");
 
+        SDK.MSLX.Events.OnServerLogReceived += HandleServerLogReceived;
+
         Task.Run(async () =>
         {
             try
@@ -68,6 +71,7 @@ public class MSLXPluginEntry : IPlugin
 
     public void OnUnload()
     {
+        SDK.MSLX.Events.OnServerLogReceived -= HandleServerLogReceived;
         try
         {
             ServiceProvider.GetService<BridgeService>()?.StopAsync().GetAwaiter().GetResult();
@@ -78,6 +82,18 @@ public class MSLXPluginEntry : IPlugin
         }
 
         SDK.MSLX.Logger.Info("[QqBridge] QQ 群服互通插件已卸载");
+    }
+
+    private void HandleServerLogReceived(object? sender, ServerLogEventArgs e)
+    {
+        try
+        {
+            ServiceProvider.GetService<BridgeService>()?.HandleServerLog(e.InstanceId, e.LogLine);
+        }
+        catch (Exception ex)
+        {
+            SDK.MSLX.Logger.Warn($"[QqBridge] 处理实例 {e.InstanceId} 日志失败：{ex.Message}");
+        }
     }
 
     public void OnRegisterEndpoints(IEndpointRouteBuilder endpoints)
