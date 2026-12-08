@@ -51,6 +51,7 @@ const formData = ref<BridgeInstanceConfig>({
   syncPlayerAdvancement: false,
   gameToGroupFormat: '[{server}] {player}: {message}',
   groupToGameFormat: '[QQ] {nick}: {message}',
+  listCommandKeyword: '在线玩家',
 });
 
 const adminQqText = ref('');
@@ -98,6 +99,7 @@ const load = async () => {
         syncPlayerAdvancement: instance.syncPlayerAdvancement ?? false,
         gameToGroupFormat: instance.gameToGroupFormat || '[{server}] {player}: {message}',
         groupToGameFormat: instance.groupToGameFormat || '[QQ] {nick}: {message}',
+        listCommandKeyword: instance.listCommandKeyword ?? '在线玩家',
       };
 
       adminQqText.value = (instance.adminQq || []).join('\n');
@@ -262,6 +264,10 @@ const serverConnected = computed(() => {
         <div class="flex flex-col gap-1">
           <span class="text-[11px] text-[var(--td-text-color-secondary)]">命令前缀</span>
           <t-input v-model="formData.commandPrefix" placeholder="#" clearable />
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--td-text-color-secondary)]">在线玩家查询关键词</span>
+          <t-input v-model="formData.listCommandKeyword" placeholder="例如 在线玩家，留空关闭" clearable />
         </div>
       </div>
 

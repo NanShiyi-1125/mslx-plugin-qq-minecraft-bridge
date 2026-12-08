@@ -183,6 +183,14 @@ public class BridgeService
 
     private async Task HandleGroupMessageAsync(BridgeInstanceConfig config, string userId, string nickname, string content)
     {
+        // 群内所有人都可用的在线玩家查询
+        if (!string.IsNullOrWhiteSpace(config.ListCommandKeyword) &&
+            content.Trim().Equals(config.ListCommandKeyword.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            await ReplyAsync(config.GroupId, BuildOnlinePlayerList(config));
+            return;
+        }
+
         var prefix = config.CommandPrefix;
         if (!string.IsNullOrWhiteSpace(prefix) && content.StartsWith(prefix, StringComparison.Ordinal))
         {
@@ -247,6 +255,31 @@ public class BridgeService
         });
 
         await server.SendChatAsync(text);
+    }
+
+    private string BuildOnlinePlayerList(BridgeInstanceConfig config)
+    {
+        try
+        {
+            var mc = _serviceProvider.GetService<IMCServerService>();
+            if (mc == null) return "面板服务器服务不可用，无法读取在线列表";
+
+            var players = mc.GetOnlinePlayers(config.ServerId) ?? new List<string>();
+            if (players.Count == 0)
+            {
+                return $"【{config.SelfName}】当前没有玩家在线";
+            }
+
+            var lines = players
+                .Select((name, index) => $"{index + 1}. {name}")
+                .ToList();
+
+            return $"【{config.SelfName}】当前在线 {players.Count} 人\n" + string.Join("\n", lines);
+        }
+        catch (Exception ex)
+        {
+            return $"读取在线列表失败：{ex.Message}";
+        }
     }
 
     private static bool IsCommandAllowed(BridgeInstanceConfig config, string command)

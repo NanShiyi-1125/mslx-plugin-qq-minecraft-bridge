@@ -146,6 +146,7 @@ public class BridgeConfigService
             config.SyncPlayerAdvancement = dto.SyncPlayerAdvancement;
             config.GameToGroupFormat = string.IsNullOrWhiteSpace(dto.GameToGroupFormat) ? "[{server}] {player}: {message}" : dto.GameToGroupFormat;
             config.GroupToGameFormat = string.IsNullOrWhiteSpace(dto.GroupToGameFormat) ? "[QQ] {nick}: {message}" : dto.GroupToGameFormat;
+            config.ListCommandKeyword = (dto.ListCommandKeyword ?? "").Trim();
 
             var root = GetRoot();
             var container = GetInstancesContainer(root);

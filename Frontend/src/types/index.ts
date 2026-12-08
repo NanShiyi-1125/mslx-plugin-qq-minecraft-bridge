@@ -21,6 +21,7 @@ export interface BridgeInstanceConfig {
   syncPlayerAdvancement: boolean;
   gameToGroupFormat: string;
   groupToGameFormat: string;
+  listCommandKeyword: string;
 }
 
 export interface BridgeStatus {

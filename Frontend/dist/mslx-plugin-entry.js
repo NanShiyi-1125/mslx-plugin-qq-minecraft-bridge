@@ -1,4 +1,4 @@
-(function(){"use strict";try{if(typeof document<"u"){var t=document.createElement("style");t.appendChild(document.createTextNode("@keyframes t-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.t-icon{display:inline-block;vertical-align:middle;width:1em;height:1em}.t-icon:before{font-family:unset}.t-icon-loading{animation:t-spin 1s linear infinite}.t-icon.t-size-s,i.t-size-s{font-size:14px}.t-icon.t-size-m,i.t-size-m{font-size:16px}.t-icon.t-size-l,i.t-size-l{font-size:18px}.qqbridge-settings[data-v-748075f7]{width:100%}.grid[data-v-748075f7]{display:grid}.grid-cols-1[data-v-748075f7]{grid-template-columns:repeat(1,minmax(0,1fr))}.m-0[data-v-748075f7]{margin:0}.mx-auto[data-v-748075f7]{margin-left:auto;margin-right:auto}.mb-4[data-v-748075f7]{margin-bottom:1rem}.mb-5[data-v-748075f7]{margin-bottom:1.25rem}.mt-0\\.5[data-v-748075f7]{margin-top:.125rem}.mt-1[data-v-748075f7]{margin-top:.25rem}.mt-2[data-v-748075f7]{margin-top:.5rem}.mt-4[data-v-748075f7]{margin-top:1rem}.mt-6[data-v-748075f7]{margin-top:1.5rem}.h-2[data-v-748075f7]{height:.5rem}.h-4[data-v-748075f7]{height:1rem}.w-1[data-v-748075f7]{width:.25rem}.w-2[data-v-748075f7]{width:.5rem}.w-full[data-v-748075f7]{width:100%}.flex[data-v-748075f7]{display:flex}.shrink-0[data-v-748075f7]{flex-shrink:0}.flex-col[data-v-748075f7]{flex-direction:column}.items-start[data-v-748075f7]{align-items:flex-start}.items-center[data-v-748075f7]{align-items:center}.justify-end[data-v-748075f7]{justify-content:flex-end}.justify-between[data-v-748075f7]{justify-content:space-between}.gap-1[data-v-748075f7]{gap:.25rem}.gap-2[data-v-748075f7]{gap:.5rem}.gap-3[data-v-748075f7]{gap:.75rem}.gap-4[data-v-748075f7]{gap:1rem}.border[data-v-748075f7]{border-width:1px}.border-b[data-v-748075f7]{border-bottom-width:1px}.border-t[data-v-748075f7]{border-top-width:1px}.border-\\[var\\(--td-component-border\\)\\][data-v-748075f7]{border-color:var(--td-component-border)}.border-blue-500\\/20[data-v-748075f7]{border-color:#3b82f633}.rounded-full[data-v-748075f7]{border-radius:9999px}.rounded-xl[data-v-748075f7]{border-radius:.75rem}.border-dashed[data-v-748075f7]{border-style:dashed}.bg-\\[var\\(--color-primary\\)\\][data-v-748075f7]{background-color:var(--color-primary)}.bg-\\[var\\(--td-bg-color-secondarycontainer\\)\\][data-v-748075f7]{background-color:var(--td-bg-color-secondarycontainer)}.bg-blue-500\\/5[data-v-748075f7]{background-color:#3b82f60d}.bg-emerald-500[data-v-748075f7]{--un-bg-opacity:1;background-color:rgb(16 185 129 / var(--un-bg-opacity))}.bg-slate-400[data-v-748075f7]{--un-bg-opacity:1;background-color:rgb(148 163 184 / var(--un-bg-opacity))}.p-3[data-v-748075f7]{padding:.75rem}.p-3\\.5[data-v-748075f7]{padding:.875rem}.px-3[data-v-748075f7]{padding-left:.75rem;padding-right:.75rem}.pb-2[data-v-748075f7]{padding-bottom:.5rem}.pb-3[data-v-748075f7]{padding-bottom:.75rem}.pb-8[data-v-748075f7]{padding-bottom:2rem}.pt-4[data-v-748075f7]{padding-top:1rem}.text-\\[11px\\][data-v-748075f7]{font-size:11px}.text-base[data-v-748075f7]{font-size:1rem;line-height:1.5rem}.text-sm[data-v-748075f7]{font-size:.875rem;line-height:1.25rem}.text-xs[data-v-748075f7]{font-size:.75rem;line-height:1rem}.text-\\[var\\(--td-text-color-placeholder\\)\\][data-v-748075f7]{color:var(--td-text-color-placeholder)}.text-\\[var\\(--td-text-color-primary\\)\\][data-v-748075f7]{color:var(--td-text-color-primary)}.text-\\[var\\(--td-text-color-secondary\\)\\][data-v-748075f7]{color:var(--td-text-color-secondary)}.text-blue-500[data-v-748075f7]{--un-text-opacity:1;color:rgb(59 130 246 / var(--un-text-opacity))}.font-bold[data-v-748075f7]{font-weight:700}.font-medium[data-v-748075f7]{font-weight:500}.leading-relaxed[data-v-748075f7]{line-height:1.625}.outline[data-v-748075f7]{outline-style:solid}@media(min-width:640px){.sm\\:flex-row[data-v-748075f7]{flex-direction:row}.sm\\:items-center[data-v-748075f7]{align-items:center}.sm\\:text-sm[data-v-748075f7]{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:grid-cols-2[data-v-748075f7]{grid-template-columns:repeat(2,minmax(0,1fr))}.md\\:grid-cols-3[data-v-748075f7]{grid-template-columns:repeat(3,minmax(0,1fr))}}")),document.head.appendChild(t)}}catch(a){console.error("vite-plugin-css-injected-by-js",a)}})();
+(function(){"use strict";try{if(typeof document<"u"){var t=document.createElement("style");t.appendChild(document.createTextNode("@keyframes t-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.t-icon{display:inline-block;vertical-align:middle;width:1em;height:1em}.t-icon:before{font-family:unset}.t-icon-loading{animation:t-spin 1s linear infinite}.t-icon.t-size-s,i.t-size-s{font-size:14px}.t-icon.t-size-m,i.t-size-m{font-size:16px}.t-icon.t-size-l,i.t-size-l{font-size:18px}.qqbridge-settings[data-v-3dcfb976]{width:100%}.grid[data-v-3dcfb976]{display:grid}.grid-cols-1[data-v-3dcfb976]{grid-template-columns:repeat(1,minmax(0,1fr))}.m-0[data-v-3dcfb976]{margin:0}.mx-auto[data-v-3dcfb976]{margin-left:auto;margin-right:auto}.mb-4[data-v-3dcfb976]{margin-bottom:1rem}.mb-5[data-v-3dcfb976]{margin-bottom:1.25rem}.mt-0\\.5[data-v-3dcfb976]{margin-top:.125rem}.mt-1[data-v-3dcfb976]{margin-top:.25rem}.mt-2[data-v-3dcfb976]{margin-top:.5rem}.mt-4[data-v-3dcfb976]{margin-top:1rem}.mt-6[data-v-3dcfb976]{margin-top:1.5rem}.h-2[data-v-3dcfb976]{height:.5rem}.h-4[data-v-3dcfb976]{height:1rem}.w-1[data-v-3dcfb976]{width:.25rem}.w-2[data-v-3dcfb976]{width:.5rem}.w-full[data-v-3dcfb976]{width:100%}.flex[data-v-3dcfb976]{display:flex}.shrink-0[data-v-3dcfb976]{flex-shrink:0}.flex-col[data-v-3dcfb976]{flex-direction:column}.items-start[data-v-3dcfb976]{align-items:flex-start}.items-center[data-v-3dcfb976]{align-items:center}.justify-end[data-v-3dcfb976]{justify-content:flex-end}.justify-between[data-v-3dcfb976]{justify-content:space-between}.gap-1[data-v-3dcfb976]{gap:.25rem}.gap-2[data-v-3dcfb976]{gap:.5rem}.gap-3[data-v-3dcfb976]{gap:.75rem}.gap-4[data-v-3dcfb976]{gap:1rem}.border[data-v-3dcfb976]{border-width:1px}.border-b[data-v-3dcfb976]{border-bottom-width:1px}.border-t[data-v-3dcfb976]{border-top-width:1px}.border-\\[var\\(--td-component-border\\)\\][data-v-3dcfb976]{border-color:var(--td-component-border)}.border-blue-500\\/20[data-v-3dcfb976]{border-color:#3b82f633}.rounded-full[data-v-3dcfb976]{border-radius:9999px}.rounded-xl[data-v-3dcfb976]{border-radius:.75rem}.border-dashed[data-v-3dcfb976]{border-style:dashed}.bg-\\[var\\(--color-primary\\)\\][data-v-3dcfb976]{background-color:var(--color-primary)}.bg-\\[var\\(--td-bg-color-secondarycontainer\\)\\][data-v-3dcfb976]{background-color:var(--td-bg-color-secondarycontainer)}.bg-blue-500\\/5[data-v-3dcfb976]{background-color:#3b82f60d}.bg-emerald-500[data-v-3dcfb976]{--un-bg-opacity:1;background-color:rgb(16 185 129 / var(--un-bg-opacity))}.bg-slate-400[data-v-3dcfb976]{--un-bg-opacity:1;background-color:rgb(148 163 184 / var(--un-bg-opacity))}.p-3[data-v-3dcfb976]{padding:.75rem}.p-3\\.5[data-v-3dcfb976]{padding:.875rem}.px-3[data-v-3dcfb976]{padding-left:.75rem;padding-right:.75rem}.pb-2[data-v-3dcfb976]{padding-bottom:.5rem}.pb-3[data-v-3dcfb976]{padding-bottom:.75rem}.pb-8[data-v-3dcfb976]{padding-bottom:2rem}.pt-4[data-v-3dcfb976]{padding-top:1rem}.text-\\[11px\\][data-v-3dcfb976]{font-size:11px}.text-base[data-v-3dcfb976]{font-size:1rem;line-height:1.5rem}.text-sm[data-v-3dcfb976]{font-size:.875rem;line-height:1.25rem}.text-xs[data-v-3dcfb976]{font-size:.75rem;line-height:1rem}.text-\\[var\\(--td-text-color-placeholder\\)\\][data-v-3dcfb976]{color:var(--td-text-color-placeholder)}.text-\\[var\\(--td-text-color-primary\\)\\][data-v-3dcfb976]{color:var(--td-text-color-primary)}.text-\\[var\\(--td-text-color-secondary\\)\\][data-v-3dcfb976]{color:var(--td-text-color-secondary)}.text-blue-500[data-v-3dcfb976]{--un-text-opacity:1;color:rgb(59 130 246 / var(--un-text-opacity))}.font-bold[data-v-3dcfb976]{font-weight:700}.font-medium[data-v-3dcfb976]{font-weight:500}.leading-relaxed[data-v-3dcfb976]{line-height:1.625}.outline[data-v-3dcfb976]{outline-style:solid}@media(min-width:640px){.sm\\:flex-row[data-v-3dcfb976]{flex-direction:row}.sm\\:items-center[data-v-3dcfb976]{align-items:center}.sm\\:text-sm[data-v-3dcfb976]{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:grid-cols-2[data-v-3dcfb976]{grid-template-columns:repeat(2,minmax(0,1fr))}.md\\:grid-cols-3[data-v-3dcfb976]{grid-template-columns:repeat(3,minmax(0,1fr))}}")),document.head.appendChild(t)}}catch(d){console.error("vite-plugin-css-injected-by-js",d)}})();
 function re(e) {
   return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
 }
@@ -6,9 +6,9 @@ var T, W;
 function le() {
   return W || (W = 1, T = Vue), T;
 }
-var t = le(), q, G;
+var t = le(), U, G;
 function oe() {
-  return G || (G = 1, q = TDesign), q;
+  return G || (G = 1, U = TDesign), U;
 }
 var E = oe();
 function I(e) {
@@ -45,8 +45,8 @@ function L(e, r) {
   var l = Object.keys(e);
   if (Object.getOwnPropertySymbols) {
     var o = Object.getOwnPropertySymbols(e);
-    r && (o = o.filter(function(i) {
-      return Object.getOwnPropertyDescriptor(e, i).enumerable;
+    r && (o = o.filter(function(c) {
+      return Object.getOwnPropertyDescriptor(e, c).enumerable;
     })), l.push.apply(l, o);
   }
   return l;
@@ -68,15 +68,15 @@ var z = (e) => {
 }, se = (e, r) => {
   var l = e.split(".")[1], o = /^overlapMask(Id|Url)_(.+)$/.exec(l);
   if (o) {
-    var i = "".concat(r.overlapMaskPrefix, "-overlap-").concat(o[2]);
-    return o[1] === "Url" ? "url(#".concat(i, ")") : i;
+    var c = "".concat(r.overlapMaskPrefix, "-overlap-").concat(o[2]);
+    return o[1] === "Url" ? "url(#".concat(c, ")") : c;
   }
   return r[l];
 }, X = (e, r) => {
   var l = {};
   if (e.attrs)
-    for (var [o, i] of Object.entries(e.attrs))
-      typeof i == "string" && i.startsWith("props.") ? l[z(o)] = se(i, r) : l[z(o)] = i;
+    for (var [o, c] of Object.entries(e.attrs))
+      typeof c == "string" && c.startsWith("props.") ? l[z(o)] = se(c, r) : l[z(o)] = c;
   e.tag === "svg" && (l.class = r.class, l.style = r.style, l.onClick = r.onClick);
   var v = e.children ? e.children.map((u) => X(u, r)) : [];
   return t.h(e.tag, l, v);
@@ -120,7 +120,7 @@ function de() {
     }
   };
 }
-function _(e) {
+function Q(e) {
   var r = de().SIZE, l = t.computed(() => e.value in r ? r[e.value] : ""), o = t.computed(() => e.value === void 0 || e.value in r ? {} : {
     fontSize: e.value
   });
@@ -133,8 +133,8 @@ function B(e, r) {
   var l = Object.keys(e);
   if (Object.getOwnPropertySymbols) {
     var o = Object.getOwnPropertySymbols(e);
-    r && (o = o.filter(function(i) {
-      return Object.getOwnPropertyDescriptor(e, i).enumerable;
+    r && (o = o.filter(function(c) {
+      return Object.getOwnPropertyDescriptor(e, c).enumerable;
     })), l.push.apply(l, o);
   }
   return l;
@@ -238,35 +238,35 @@ var ue = {
   },
   setup(e, r) {
     var l, o, {
-      attrs: i
-    } = r, v = t.useId, u = v ? v() : "".concat((l = (o = t.getCurrentInstance()) === null || o === void 0 ? void 0 : o.uid) !== null && l !== void 0 ? l : "unknown"), b = u.replace(/[^a-zA-Z0-9_]/g, ""), k = t.computed(() => e.size), V = t.computed(() => e.strokeColor ? Array.isArray(e.strokeColor) ? e.strokeColor[0] : e.strokeColor : "currentColor"), p = t.computed(() => {
+      attrs: c
+    } = r, v = t.useId, u = v ? v() : "".concat((l = (o = t.getCurrentInstance()) === null || o === void 0 ? void 0 : o.uid) !== null && l !== void 0 ? l : "unknown"), V = u.replace(/[^a-zA-Z0-9_]/g, ""), k = t.computed(() => e.size), h = t.computed(() => e.strokeColor ? Array.isArray(e.strokeColor) ? e.strokeColor[0] : e.strokeColor : "currentColor"), p = t.computed(() => {
       var d;
       return e.strokeColor ? Array.isArray(e.strokeColor) ? (d = e.strokeColor[1]) !== null && d !== void 0 ? d : e.strokeColor[0] : e.strokeColor : "currentColor";
-    }), m = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "transparent"), h = t.computed(() => {
+    }), m = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "transparent"), N = t.computed(() => {
       var d;
       return e.fillColor ? Array.isArray(e.fillColor) ? (d = e.fillColor[1]) !== null && d !== void 0 ? d : e.fillColor[0] : e.fillColor : "transparent";
-    }), c = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "currentColor"), {
+    }), i = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "currentColor"), {
       className: y,
       style: C
-    } = _(k), x = t.computed(() => ["t-icon", "t-icon-chat", y.value]), N = t.computed(() => R(R({
+    } = Q(k), x = t.computed(() => ["t-icon", "t-icon-chat", y.value]), w = t.computed(() => R(R({
       fill: "none"
-    }, C.value), i.style)), g = t.computed(() => ({
+    }, C.value), c.style)), g = t.computed(() => ({
       class: x.value,
-      style: N.value,
+      style: w.value,
       onClick: (d) => {
         var f;
         return (f = e.onClick) === null || f === void 0 ? void 0 : f.call(e, {
           e: d
         });
       },
-      strokeColor1: V.value,
+      strokeColor1: h.value,
       strokeColor2: p.value,
       fillColor1: m.value,
-      fillColor2: h.value,
+      fillColor2: N.value,
       strokeWidth: e.strokeWidth || 2,
-      filledColor: c.value,
+      filledColor: i.value,
       iconId: "chat",
-      overlapMaskInstanceId: b
+      overlapMaskInstanceId: V
     }));
     return () => $(ue, g.value);
   }
@@ -275,8 +275,8 @@ function F(e, r) {
   var l = Object.keys(e);
   if (Object.getOwnPropertySymbols) {
     var o = Object.getOwnPropertySymbols(e);
-    r && (o = o.filter(function(i) {
-      return Object.getOwnPropertyDescriptor(e, i).enumerable;
+    r && (o = o.filter(function(c) {
+      return Object.getOwnPropertyDescriptor(e, c).enumerable;
     })), l.push.apply(l, o);
   }
   return l;
@@ -398,55 +398,55 @@ var fe = {
   },
   setup(e, r) {
     var l, o, {
-      attrs: i
-    } = r, v = t.useId, u = v ? v() : "".concat((l = (o = t.getCurrentInstance()) === null || o === void 0 ? void 0 : o.uid) !== null && l !== void 0 ? l : "unknown"), b = u.replace(/[^a-zA-Z0-9_]/g, ""), k = t.computed(() => e.size), V = t.computed(() => e.strokeColor ? Array.isArray(e.strokeColor) ? e.strokeColor[0] : e.strokeColor : "currentColor"), p = t.computed(() => {
+      attrs: c
+    } = r, v = t.useId, u = v ? v() : "".concat((l = (o = t.getCurrentInstance()) === null || o === void 0 ? void 0 : o.uid) !== null && l !== void 0 ? l : "unknown"), V = u.replace(/[^a-zA-Z0-9_]/g, ""), k = t.computed(() => e.size), h = t.computed(() => e.strokeColor ? Array.isArray(e.strokeColor) ? e.strokeColor[0] : e.strokeColor : "currentColor"), p = t.computed(() => {
       var d;
       return e.strokeColor ? Array.isArray(e.strokeColor) ? (d = e.strokeColor[1]) !== null && d !== void 0 ? d : e.strokeColor[0] : e.strokeColor : "currentColor";
-    }), m = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "transparent"), h = t.computed(() => {
+    }), m = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "transparent"), N = t.computed(() => {
       var d;
       return e.fillColor ? Array.isArray(e.fillColor) ? (d = e.fillColor[1]) !== null && d !== void 0 ? d : e.fillColor[0] : e.fillColor : "transparent";
-    }), c = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "currentColor"), {
+    }), i = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "currentColor"), {
       className: y,
       style: C
-    } = _(k), x = t.computed(() => ["t-icon", "t-icon-info-circle", y.value]), N = t.computed(() => Z(Z({
+    } = Q(k), x = t.computed(() => ["t-icon", "t-icon-info-circle", y.value]), w = t.computed(() => Z(Z({
       fill: "none"
-    }, C.value), i.style)), g = t.computed(() => ({
+    }, C.value), c.style)), g = t.computed(() => ({
       class: x.value,
-      style: N.value,
+      style: w.value,
       onClick: (d) => {
         var f;
         return (f = e.onClick) === null || f === void 0 ? void 0 : f.call(e, {
           e: d
         });
       },
-      strokeColor1: V.value,
+      strokeColor1: h.value,
       strokeColor2: p.value,
       fillColor1: m.value,
-      fillColor2: h.value,
+      fillColor2: N.value,
       strokeWidth: e.strokeWidth || 2,
-      filledColor: c.value,
+      filledColor: i.value,
       iconId: "info-circle",
-      overlapMaskInstanceId: b
+      overlapMaskInstanceId: V
     }));
     return () => $(fe, g.value);
   }
 });
-function H(e, r) {
+function K(e, r) {
   var l = Object.keys(e);
   if (Object.getOwnPropertySymbols) {
     var o = Object.getOwnPropertySymbols(e);
-    r && (o = o.filter(function(i) {
-      return Object.getOwnPropertyDescriptor(e, i).enumerable;
+    r && (o = o.filter(function(c) {
+      return Object.getOwnPropertyDescriptor(e, c).enumerable;
     })), l.push.apply(l, o);
   }
   return l;
 }
-function K(e) {
+function H(e) {
   for (var r = 1; r < arguments.length; r++) {
     var l = arguments[r] != null ? arguments[r] : {};
-    r % 2 ? H(Object(l), !0).forEach(function(o) {
+    r % 2 ? K(Object(l), !0).forEach(function(o) {
       A(e, o, l[o]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(l)) : H(Object(l)).forEach(function(o) {
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(l)) : K(Object(l)).forEach(function(o) {
       Object.defineProperty(e, o, Object.getOwnPropertyDescriptor(l, o));
     });
   }
@@ -497,41 +497,41 @@ var pe = {
   },
   setup(e, r) {
     var l, o, {
-      attrs: i
-    } = r, v = t.useId, u = v ? v() : "".concat((l = (o = t.getCurrentInstance()) === null || o === void 0 ? void 0 : o.uid) !== null && l !== void 0 ? l : "unknown"), b = u.replace(/[^a-zA-Z0-9_]/g, ""), k = t.computed(() => e.size), V = t.computed(() => e.strokeColor ? Array.isArray(e.strokeColor) ? e.strokeColor[0] : e.strokeColor : "currentColor"), p = t.computed(() => {
+      attrs: c
+    } = r, v = t.useId, u = v ? v() : "".concat((l = (o = t.getCurrentInstance()) === null || o === void 0 ? void 0 : o.uid) !== null && l !== void 0 ? l : "unknown"), V = u.replace(/[^a-zA-Z0-9_]/g, ""), k = t.computed(() => e.size), h = t.computed(() => e.strokeColor ? Array.isArray(e.strokeColor) ? e.strokeColor[0] : e.strokeColor : "currentColor"), p = t.computed(() => {
       var d;
       return e.strokeColor ? Array.isArray(e.strokeColor) ? (d = e.strokeColor[1]) !== null && d !== void 0 ? d : e.strokeColor[0] : e.strokeColor : "currentColor";
-    }), m = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "transparent"), h = t.computed(() => {
+    }), m = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "transparent"), N = t.computed(() => {
       var d;
       return e.fillColor ? Array.isArray(e.fillColor) ? (d = e.fillColor[1]) !== null && d !== void 0 ? d : e.fillColor[0] : e.fillColor : "transparent";
-    }), c = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "currentColor"), {
+    }), i = t.computed(() => e.fillColor ? Array.isArray(e.fillColor) ? e.fillColor[0] : e.fillColor : "currentColor"), {
       className: y,
       style: C
-    } = _(k), x = t.computed(() => ["t-icon", "t-icon-refresh", y.value]), N = t.computed(() => K(K({
+    } = Q(k), x = t.computed(() => ["t-icon", "t-icon-refresh", y.value]), w = t.computed(() => H(H({
       fill: "none"
-    }, C.value), i.style)), g = t.computed(() => ({
+    }, C.value), c.style)), g = t.computed(() => ({
       class: x.value,
-      style: N.value,
+      style: w.value,
       onClick: (d) => {
         var f;
         return (f = e.onClick) === null || f === void 0 ? void 0 : f.call(e, {
           e: d
         });
       },
-      strokeColor1: V.value,
+      strokeColor1: h.value,
       strokeColor2: p.value,
       fillColor1: m.value,
-      fillColor2: h.value,
+      fillColor2: N.value,
       strokeWidth: e.strokeWidth || 2,
-      filledColor: c.value,
+      filledColor: i.value,
       iconId: "refresh",
-      overlapMaskInstanceId: b
+      overlapMaskInstanceId: V
     }));
     return () => $(pe, g.value);
   }
-}), U, J;
+}), q, J;
 function ye() {
-  return J || (J = 1, U = mslxRequest), U;
+  return J || (J = 1, q = mslxRequest), q;
 }
 var Ce = ye();
 const P = /* @__PURE__ */ re(Ce), j = "/api/plugin/mslx-plugin-qq-minecraft-bridge/bridge";
@@ -541,10 +541,10 @@ async function xe(e = P) {
 async function be(e, r = P) {
   return await r.post({ url: `${j}/onebot-config`, data: e });
 }
-async function ke(e, r = P) {
+async function Ve(e, r = P) {
   return await r.get({ url: `${j}/instance-config/${e}` });
 }
-async function Ve(e, r, l = P) {
+async function ke(e, r, l = P) {
   return await l.post({ url: `${j}/instance-config/${e}`, data: r });
 }
 async function he(e = P) {
@@ -561,7 +561,7 @@ const we = /* @__PURE__ */ t.defineComponent({
   },
   emits: ["success", "saved"],
   setup(e, { emit: r }) {
-    const l = e, o = r, i = t.computed(() => l.serverId || l.instanceId || 0), u = window.MSLX_NodeContext?.use?.()?.request, b = t.ref(!1), k = t.ref(!1), V = t.ref(!1), p = t.ref(null), m = t.ref({ url: "ws://127.0.0.1:3001", token: "", selfId: "" }), h = t.ref(!1), c = t.ref({
+    const l = e, o = r, c = t.computed(() => l.serverId || l.instanceId || 0), u = window.MSLX_NodeContext?.use?.()?.request, V = t.ref(!1), k = t.ref(!1), h = t.ref(!1), p = t.ref(null), m = t.ref({ url: "ws://127.0.0.1:3001", token: "", selfId: "" }), N = t.ref(!1), i = t.ref({
       serverId: 0,
       enabled: !1,
       selfName: "",
@@ -577,102 +577,104 @@ const we = /* @__PURE__ */ t.defineComponent({
       syncPlayerDeath: !0,
       syncPlayerAdvancement: !1,
       gameToGroupFormat: "[{server}] {player}: {message}",
-      groupToGameFormat: "[QQ] {nick}: {message}"
-    }), y = t.ref(""), C = t.ref(""), x = t.ref(""), N = (n) => n.split(/[\n,，;；\s]+/).map((a) => a.trim()).filter((a) => a.length > 0), g = async () => {
+      groupToGameFormat: "[QQ] {nick}: {message}",
+      listCommandKeyword: "在线玩家"
+    }), y = t.ref(""), C = t.ref(""), x = t.ref(""), w = (s) => s.split(/[\n,，;；\s]+/).map((a) => a.trim()).filter((a) => a.length > 0), g = async () => {
       try {
         p.value = await he(u);
       } catch {
         p.value = null;
       }
     }, d = async () => {
-      if (i.value) {
-        b.value = !0;
+      if (c.value) {
+        V.value = !0;
         try {
-          const [n, a] = await Promise.all([
-            ke(i.value, u),
+          const [s, a] = await Promise.all([
+            Ve(c.value, u),
             xe(u)
           ]);
-          n && (c.value = {
-            serverId: i.value,
-            enabled: n.enabled ?? !1,
-            selfName: n.selfName || "",
-            queQiaoUrl: n.queQiaoUrl || "ws://127.0.0.1:8080",
-            groupId: n.groupId || "",
-            commandPrefix: n.commandPrefix || "#",
-            adminQq: n.adminQq || [],
-            commandWhitelist: n.commandWhitelist || [],
-            commandBlacklist: n.commandBlacklist || [],
-            syncGameChatToGroup: n.syncGameChatToGroup ?? !0,
-            syncGroupChatToGame: n.syncGroupChatToGame ?? !0,
-            syncPlayerJoinQuit: n.syncPlayerJoinQuit ?? !0,
-            syncPlayerDeath: n.syncPlayerDeath ?? !0,
-            syncPlayerAdvancement: n.syncPlayerAdvancement ?? !1,
-            gameToGroupFormat: n.gameToGroupFormat || "[{server}] {player}: {message}",
-            groupToGameFormat: n.groupToGameFormat || "[QQ] {nick}: {message}"
-          }, y.value = (n.adminQq || []).join(`
-`), C.value = (n.commandWhitelist || []).join(`
-`), x.value = (n.commandBlacklist || []).join(`
+          s && (i.value = {
+            serverId: c.value,
+            enabled: s.enabled ?? !1,
+            selfName: s.selfName || "",
+            queQiaoUrl: s.queQiaoUrl || "ws://127.0.0.1:8080",
+            groupId: s.groupId || "",
+            commandPrefix: s.commandPrefix || "#",
+            adminQq: s.adminQq || [],
+            commandWhitelist: s.commandWhitelist || [],
+            commandBlacklist: s.commandBlacklist || [],
+            syncGameChatToGroup: s.syncGameChatToGroup ?? !0,
+            syncGroupChatToGame: s.syncGroupChatToGame ?? !0,
+            syncPlayerJoinQuit: s.syncPlayerJoinQuit ?? !0,
+            syncPlayerDeath: s.syncPlayerDeath ?? !0,
+            syncPlayerAdvancement: s.syncPlayerAdvancement ?? !1,
+            gameToGroupFormat: s.gameToGroupFormat || "[{server}] {player}: {message}",
+            groupToGameFormat: s.groupToGameFormat || "[QQ] {nick}: {message}",
+            listCommandKeyword: s.listCommandKeyword ?? "在线玩家"
+          }, y.value = (s.adminQq || []).join(`
+`), C.value = (s.commandWhitelist || []).join(`
+`), x.value = (s.commandBlacklist || []).join(`
 `)), a && (m.value = {
             url: a.url || "ws://127.0.0.1:3001",
             token: a.token || "",
             selfId: a.selfId || ""
           }), await g();
-        } catch (n) {
-          E.MessagePlugin.error(n?.message || "读取群服互通配置失败");
+        } catch (s) {
+          E.MessagePlugin.error(s?.message || "读取群服互通配置失败");
         } finally {
-          b.value = !1;
+          V.value = !1;
         }
       }
     };
-    t.watch(() => i.value, (n) => {
-      n && d();
+    t.watch(() => c.value, (s) => {
+      s && d();
     }, { immediate: !0 }), t.onMounted(g);
     const f = async () => {
-      if (i.value) {
+      if (c.value) {
         k.value = !0;
         try {
-          await Ve(
-            i.value,
+          await ke(
+            c.value,
             {
-              ...c.value,
-              adminQq: N(y.value),
-              commandWhitelist: N(C.value),
-              commandBlacklist: N(x.value)
+              ...i.value,
+              adminQq: w(y.value),
+              commandWhitelist: w(C.value),
+              commandBlacklist: w(x.value)
             },
             u
           ), E.MessagePlugin.success("群服互通配置已保存，正在重连"), o("success"), o("saved"), await g();
-        } catch (n) {
-          E.MessagePlugin.error(n?.message || "保存失败");
+        } catch (s) {
+          E.MessagePlugin.error(s?.message || "保存失败");
         } finally {
           k.value = !1;
         }
       }
     }, Y = async () => {
-      h.value = !0;
+      N.value = !0;
       try {
         await be({ ...m.value }, u), E.MessagePlugin.success("OneBot 配置已保存，正在重连"), await g();
-      } catch (n) {
-        E.MessagePlugin.error(n?.message || "保存失败");
+      } catch (s) {
+        E.MessagePlugin.error(s?.message || "保存失败");
       } finally {
-        h.value = !1;
+        N.value = !1;
       }
     }, ee = async () => {
-      if (i.value) {
-        V.value = !0;
+      if (c.value) {
+        h.value = !0;
         try {
-          const n = await Ne(i.value, u);
-          E.MessagePlugin.success(n);
-        } catch (n) {
-          E.MessagePlugin.error(n?.message || "发送失败");
+          const s = await Ne(c.value, u);
+          E.MessagePlugin.success(s);
+        } catch (s) {
+          E.MessagePlugin.error(s?.message || "发送失败");
         } finally {
-          V.value = !1;
+          h.value = !1;
         }
       }
-    }, Q = t.computed(() => (p.value?.serverConnected || {})[String(i.value)] ?? !1);
-    return (n, a) => {
-      const S = t.resolveComponent("t-button"), w = t.resolveComponent("t-input"), O = t.resolveComponent("t-switch"), M = t.resolveComponent("t-textarea"), te = t.resolveComponent("t-loading");
+    }, _ = t.computed(() => (p.value?.serverConnected || {})[String(c.value)] ?? !1);
+    return (s, a) => {
+      const S = t.resolveComponent("t-button"), b = t.resolveComponent("t-input"), O = t.resolveComponent("t-switch"), M = t.resolveComponent("t-textarea"), te = t.resolveComponent("t-loading");
       return t.openBlock(), t.createElementBlock("div", { class: "qqbridge-settings flex flex-col mx-auto w-full pb-8 text-xs sm:text-sm text-[var(--td-text-color-primary)]" }, [
-        t.createVNode(te, { loading: b.value }, {
+        t.createVNode(te, { loading: V.value }, {
           default: t.withCtx(() => [
             t.createElementVNode("div", { class: "mb-5 p-3.5 rounded-xl bg-[var(--td-bg-color-secondarycontainer)] border border-[var(--td-component-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3" }, [
               t.createElementVNode("div", { class: "flex items-center gap-4" }, [
@@ -684,9 +686,9 @@ const we = /* @__PURE__ */ t.defineComponent({
                 ]),
                 t.createElementVNode("div", { class: "flex items-center gap-2" }, [
                   t.createElementVNode("span", {
-                    class: t.normalizeClass(["w-2 h-2 rounded-full", Q.value ? "bg-emerald-500" : "bg-slate-400"])
+                    class: t.normalizeClass(["w-2 h-2 rounded-full", _.value ? "bg-emerald-500" : "bg-slate-400"])
                   }, null, 2),
-                  t.createElementVNode("span", null, "鹊桥：" + t.toDisplayString(Q.value ? "已连接" : "未连接"), 1)
+                  t.createElementVNode("span", null, "鹊桥：" + t.toDisplayString(_.value ? "已连接" : "未连接"), 1)
                 ])
               ]),
               t.createElementVNode("div", { class: "flex items-center gap-2" }, [
@@ -707,7 +709,7 @@ const we = /* @__PURE__ */ t.defineComponent({
                   size: "small",
                   theme: "primary",
                   variant: "outline",
-                  loading: V.value,
+                  loading: h.value,
                   onClick: ee
                 }, {
                   default: t.withCtx(() => [
@@ -724,18 +726,18 @@ const we = /* @__PURE__ */ t.defineComponent({
             t.createElementVNode("div", { class: "grid grid-cols-1 md:grid-cols-3 gap-3 p-3" }, [
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "WebSocket 地址"),
-                t.createVNode(w, {
+                t.createVNode(b, {
                   modelValue: m.value.url,
-                  "onUpdate:modelValue": a[0] || (a[0] = (s) => m.value.url = s),
+                  "onUpdate:modelValue": a[0] || (a[0] = (n) => m.value.url = n),
                   placeholder: "ws://127.0.0.1:3001",
                   clearable: ""
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "Access Token（可空）"),
-                t.createVNode(w, {
+                t.createVNode(b, {
                   modelValue: m.value.token,
-                  "onUpdate:modelValue": a[1] || (a[1] = (s) => m.value.token = s),
+                  "onUpdate:modelValue": a[1] || (a[1] = (n) => m.value.token = n),
                   type: "password",
                   placeholder: "留空表示不鉴权",
                   clearable: ""
@@ -743,9 +745,9 @@ const we = /* @__PURE__ */ t.defineComponent({
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "机器人 QQ（仅展示）"),
-                t.createVNode(w, {
+                t.createVNode(b, {
                   modelValue: m.value.selfId,
-                  "onUpdate:modelValue": a[2] || (a[2] = (s) => m.value.selfId = s),
+                  "onUpdate:modelValue": a[2] || (a[2] = (n) => m.value.selfId = n),
                   placeholder: "例如 123456789",
                   clearable: ""
                 }, null, 8, ["modelValue"])
@@ -755,7 +757,7 @@ const we = /* @__PURE__ */ t.defineComponent({
               t.createVNode(S, {
                 size: "small",
                 theme: "primary",
-                loading: h.value,
+                loading: N.value,
                 onClick: Y
               }, {
                 default: t.withCtx(() => [
@@ -774,45 +776,54 @@ const we = /* @__PURE__ */ t.defineComponent({
                 t.createElementVNode("div", { class: "text-xs text-[var(--td-text-color-secondary)] mt-1" }, "关闭后不再连接本实例的鹊桥，也不再转发消息。")
               ]),
               t.createVNode(O, {
-                modelValue: c.value.enabled,
-                "onUpdate:modelValue": a[3] || (a[3] = (s) => c.value.enabled = s),
+                modelValue: i.value.enabled,
+                "onUpdate:modelValue": a[3] || (a[3] = (n) => i.value.enabled = n),
                 size: "large"
               }, null, 8, ["modelValue"])
             ]),
             t.createElementVNode("div", { class: "grid grid-cols-1 md:grid-cols-2 gap-3 p-3 border-b border-dashed border-[var(--td-component-border)]" }, [
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "鹊桥 WebSocket 地址"),
-                t.createVNode(w, {
-                  modelValue: c.value.queQiaoUrl,
-                  "onUpdate:modelValue": a[4] || (a[4] = (s) => c.value.queQiaoUrl = s),
+                t.createVNode(b, {
+                  modelValue: i.value.queQiaoUrl,
+                  "onUpdate:modelValue": a[4] || (a[4] = (n) => i.value.queQiaoUrl = n),
                   placeholder: "ws://127.0.0.1:8080",
                   clearable: ""
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "服务端名（x-self-name）"),
-                t.createVNode(w, {
-                  modelValue: c.value.selfName,
-                  "onUpdate:modelValue": a[5] || (a[5] = (s) => c.value.selfName = s),
+                t.createVNode(b, {
+                  modelValue: i.value.selfName,
+                  "onUpdate:modelValue": a[5] || (a[5] = (n) => i.value.selfName = n),
                   placeholder: "留空使用实例名",
                   clearable: ""
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "绑定 QQ 群号"),
-                t.createVNode(w, {
-                  modelValue: c.value.groupId,
-                  "onUpdate:modelValue": a[6] || (a[6] = (s) => c.value.groupId = s),
+                t.createVNode(b, {
+                  modelValue: i.value.groupId,
+                  "onUpdate:modelValue": a[6] || (a[6] = (n) => i.value.groupId = n),
                   placeholder: "例如 123456789",
                   clearable: ""
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "命令前缀"),
-                t.createVNode(w, {
-                  modelValue: c.value.commandPrefix,
-                  "onUpdate:modelValue": a[7] || (a[7] = (s) => c.value.commandPrefix = s),
+                t.createVNode(b, {
+                  modelValue: i.value.commandPrefix,
+                  "onUpdate:modelValue": a[7] || (a[7] = (n) => i.value.commandPrefix = n),
                   placeholder: "#",
+                  clearable: ""
+                }, null, 8, ["modelValue"])
+              ]),
+              t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
+                t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "在线玩家查询关键词"),
+                t.createVNode(b, {
+                  modelValue: i.value.listCommandKeyword,
+                  "onUpdate:modelValue": a[8] || (a[8] = (n) => i.value.listCommandKeyword = n),
+                  placeholder: "例如 在线玩家，留空关闭",
                   clearable: ""
                 }, null, 8, ["modelValue"])
               ])
@@ -822,7 +833,7 @@ const we = /* @__PURE__ */ t.defineComponent({
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "管理员 QQ（每行一个）"),
                 t.createVNode(M, {
                   modelValue: y.value,
-                  "onUpdate:modelValue": a[8] || (a[8] = (s) => y.value = s),
+                  "onUpdate:modelValue": a[9] || (a[9] = (n) => y.value = n),
                   autosize: { minRows: 3, maxRows: 6 },
                   placeholder: "只有这些 QQ 能在群里执行服务器命令"
                 }, null, 8, ["modelValue"])
@@ -831,7 +842,7 @@ const we = /* @__PURE__ */ t.defineComponent({
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "命令白名单前缀（可空）"),
                 t.createVNode(M, {
                   modelValue: C.value,
-                  "onUpdate:modelValue": a[9] || (a[9] = (s) => C.value = s),
+                  "onUpdate:modelValue": a[10] || (a[10] = (n) => C.value = n),
                   autosize: { minRows: 3, maxRows: 6 },
                   placeholder: "留空表示不限制"
                 }, null, 8, ["modelValue"])
@@ -840,7 +851,7 @@ const we = /* @__PURE__ */ t.defineComponent({
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "命令黑名单前缀"),
                 t.createVNode(M, {
                   modelValue: x.value,
-                  "onUpdate:modelValue": a[10] || (a[10] = (s) => x.value = s),
+                  "onUpdate:modelValue": a[11] || (a[11] = (n) => x.value = n),
                   autosize: { minRows: 3, maxRows: 6 },
                   placeholder: "默认拦截 stop、op 等高危命令"
                 }, null, 8, ["modelValue"])
@@ -850,45 +861,45 @@ const we = /* @__PURE__ */ t.defineComponent({
               t.createElementVNode("div", { class: "flex items-center justify-between" }, [
                 t.createElementVNode("span", { class: "text-xs" }, "游戏聊天 → 群"),
                 t.createVNode(O, {
-                  modelValue: c.value.syncGameChatToGroup,
-                  "onUpdate:modelValue": a[11] || (a[11] = (s) => c.value.syncGameChatToGroup = s)
+                  modelValue: i.value.syncGameChatToGroup,
+                  "onUpdate:modelValue": a[12] || (a[12] = (n) => i.value.syncGameChatToGroup = n)
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex items-center justify-between" }, [
                 t.createElementVNode("span", { class: "text-xs" }, "群聊天 → 游戏"),
                 t.createVNode(O, {
-                  modelValue: c.value.syncGroupChatToGame,
-                  "onUpdate:modelValue": a[12] || (a[12] = (s) => c.value.syncGroupChatToGame = s)
+                  modelValue: i.value.syncGroupChatToGame,
+                  "onUpdate:modelValue": a[13] || (a[13] = (n) => i.value.syncGroupChatToGame = n)
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex items-center justify-between" }, [
                 t.createElementVNode("span", { class: "text-xs" }, "玩家进出播报"),
                 t.createVNode(O, {
-                  modelValue: c.value.syncPlayerJoinQuit,
-                  "onUpdate:modelValue": a[13] || (a[13] = (s) => c.value.syncPlayerJoinQuit = s)
+                  modelValue: i.value.syncPlayerJoinQuit,
+                  "onUpdate:modelValue": a[14] || (a[14] = (n) => i.value.syncPlayerJoinQuit = n)
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex items-center justify-between" }, [
                 t.createElementVNode("span", { class: "text-xs" }, "死亡播报"),
                 t.createVNode(O, {
-                  modelValue: c.value.syncPlayerDeath,
-                  "onUpdate:modelValue": a[14] || (a[14] = (s) => c.value.syncPlayerDeath = s)
+                  modelValue: i.value.syncPlayerDeath,
+                  "onUpdate:modelValue": a[15] || (a[15] = (n) => i.value.syncPlayerDeath = n)
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex items-center justify-between" }, [
                 t.createElementVNode("span", { class: "text-xs" }, "成就播报"),
                 t.createVNode(O, {
-                  modelValue: c.value.syncPlayerAdvancement,
-                  "onUpdate:modelValue": a[15] || (a[15] = (s) => c.value.syncPlayerAdvancement = s)
+                  modelValue: i.value.syncPlayerAdvancement,
+                  "onUpdate:modelValue": a[16] || (a[16] = (n) => i.value.syncPlayerAdvancement = n)
                 }, null, 8, ["modelValue"])
               ])
             ]),
             t.createElementVNode("div", { class: "grid grid-cols-1 md:grid-cols-2 gap-3 p-3" }, [
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "游戏 → 群 格式"),
-                t.createVNode(w, {
-                  modelValue: c.value.gameToGroupFormat,
-                  "onUpdate:modelValue": a[16] || (a[16] = (s) => c.value.gameToGroupFormat = s),
+                t.createVNode(b, {
+                  modelValue: i.value.gameToGroupFormat,
+                  "onUpdate:modelValue": a[17] || (a[17] = (n) => i.value.gameToGroupFormat = n),
                   placeholder: "[{server}] {player}: {message}",
                   clearable: ""
                 }, null, 8, ["modelValue"]),
@@ -896,9 +907,9 @@ const we = /* @__PURE__ */ t.defineComponent({
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
                 t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "群 → 游戏 格式"),
-                t.createVNode(w, {
-                  modelValue: c.value.groupToGameFormat,
-                  "onUpdate:modelValue": a[17] || (a[17] = (s) => c.value.groupToGameFormat = s),
+                t.createVNode(b, {
+                  modelValue: i.value.groupToGameFormat,
+                  "onUpdate:modelValue": a[18] || (a[18] = (n) => i.value.groupToGameFormat = n),
                   placeholder: "[QQ] {nick}: {message}",
                   clearable: ""
                 }, null, 8, ["modelValue"]),
@@ -939,10 +950,10 @@ const we = /* @__PURE__ */ t.defineComponent({
   }
 }), Ee = (e, r) => {
   const l = e.__vccOpts || e;
-  for (const [o, i] of r)
-    l[o] = i;
+  for (const [o, c] of r)
+    l[o] = c;
   return l;
-}, Oe = /* @__PURE__ */ Ee(we, [["__scopeId", "data-v-748075f7"]]), Pe = {
+}, Oe = /* @__PURE__ */ Ee(we, [["__scopeId", "data-v-3dcfb976"]]), Pe = {
   name: "MSLX.Plugin.QqBridge",
   version: "0.1.0",
   routes: [],

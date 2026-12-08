@@ -60,6 +60,9 @@ public class BridgeInstanceConfig
 
     /// <summary>群 → 游戏 的格式，占位符 {nick} {qq} {message}</summary>
     public string GroupToGameFormat { get; set; } = "[QQ] {nick}: {message}";
+
+    /// <summary>群内所有人都可使用的在线玩家查询关键词，留空则关闭</summary>
+    public string ListCommandKeyword { get; set; } = "在线玩家";
 }
 
 /// <summary>
