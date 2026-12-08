@@ -123,10 +123,11 @@ public sealed class QueQiaoClient : IAsyncDisposable
         var socket = _socket;
         if (socket == null || socket.State != WebSocketState.Open) return;
 
+        // 鹊桥协议：{"api": "...", "data": {...}, "echo": "..."}
         var payload = new JObject
         {
-            ["action"] = "send_msg",
-            ["params"] = new JObject
+            ["api"] = "send_msg",
+            ["data"] = new JObject
             {
                 ["message"] = new JArray
                 {
@@ -136,7 +137,8 @@ public sealed class QueQiaoClient : IAsyncDisposable
                         ["data"] = new JObject { ["text"] = text }
                     }
                 }
-            }
+            },
+            ["echo"] = Guid.NewGuid().ToString("N")
         };
 
         var bytes = Encoding.UTF8.GetBytes(payload.ToString(Newtonsoft.Json.Formatting.None));
