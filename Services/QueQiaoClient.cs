@@ -129,13 +129,11 @@ public sealed class QueQiaoClient : IAsyncDisposable
             ["api"] = "send_msg",
             ["data"] = new JObject
             {
-                ["message"] = new JArray
+                // 与 nonebot-adapter-minecraft 保持一致：message 是单个消息段对象
+                ["message"] = new JObject
                 {
-                    new JObject
-                    {
-                        ["type"] = "text",
-                        ["data"] = new JObject { ["text"] = text }
-                    }
+                    ["type"] = "text",
+                    ["data"] = new JObject { ["text"] = text }
                 }
             },
             ["echo"] = Guid.NewGuid().ToString("N")
