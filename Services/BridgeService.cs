@@ -74,6 +74,9 @@ public class BridgeService
             {
                 if (string.IsNullOrWhiteSpace(instance.QueQiaoUrl)) continue;
 
+                SDK.MSLX.Logger.Info(
+                    $"[QqBridge] 实例 {instance.ServerId} 绑定群 {instance.GroupId}，在线查询关键词「{instance.ListCommandKeyword}」");
+
                 var client = new QueQiaoClient(instance.ServerId, instance.QueQiaoUrl, instance.SelfName, HandleServerEventAsync);
                 _servers[instance.ServerId] = client;
                 client.Start();
