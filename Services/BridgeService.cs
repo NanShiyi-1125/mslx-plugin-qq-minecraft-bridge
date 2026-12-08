@@ -164,7 +164,11 @@ public class BridgeService
             if (targets.Count == 0) return;
 
             var userId = evt["user_id"]?.ToString() ?? "";
-            var nickname = (string?)evt["sender"]?["card"] ?? (string?)evt["sender"]?["nickname"] ?? userId;
+            // 群名片可能为空字符串，需要逐个回退，否则消息里会没有发送者
+            var nickname = FirstNonEmpty(
+                (string?)evt["sender"]?["card"],
+                (string?)evt["sender"]?["nickname"],
+                userId);
             var raw = evt["raw_message"]?.ToString() ?? ExtractMessageText(evt["message"]);
             var content = CqCodeRegex.Replace(raw, "").Trim();
 
@@ -280,6 +284,16 @@ public class BridgeService
         {
             return $"读取在线列表失败：{ex.Message}";
         }
+    }
+
+    private static string FirstNonEmpty(params string?[] values)
+    {
+        foreach (var value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value)) return value.Trim();
+        }
+
+        return "";
     }
 
     private static bool IsCommandAllowed(BridgeInstanceConfig config, string command)
